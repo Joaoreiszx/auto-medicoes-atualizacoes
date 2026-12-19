@@ -259,7 +259,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
   <div class="wrap">
     <a class="brand" href="#topo"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 20V4h4l5 7 5-7h4v16h-4v-9.6l-5 6.9-5-6.9V20H3Z"/></svg></span>Medfolha</a>
     <div class="links"><a href="#problema">Por que</a><a href="#beneficios">Benefícios</a><a href="#como-funciona">Como funciona</a><a href="#sobre">Sobre</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></div>
-    <a class="btn ghost dl navdl" href="https://github.com/Joaoreiszx/auto-medicoes-atualizacoes/releases/latest">Baixar</a>
+    <a class="btn ghost dl navdl" href="/baixar">Baixar</a>
     <a class="btn pri" href="#planos">Teste grátis</a>
   </div>
 </nav>
@@ -272,7 +272,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
       <p class="lead">O Medfolha calcula folha, provisões, impostos e retenções de cada medição, mostra quanto sobra de lucro e gera o PDF pronto para enviar ao cliente. Sem planilha, sem fórmula quebrada.</p>
       <div class="cta">
         <a class="btn pri" href="#planos">Testar 7 dias grátis</a>
-        <a class="btn ghost dl" href="https://github.com/Joaoreiszx/auto-medicoes-atualizacoes/releases/latest">Baixar Medfolha</a>
+        <a class="btn ghost dl" href="/baixar">Baixar Medfolha</a>
       </div>
       <div class="trust"><span>7 dias grátis</span><span>Cálculo automático</span><span>PDF profissional</span><span>Web e Windows</span></div>
     </div>
@@ -485,7 +485,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
         <p>Instale o app no seu computador e entre com o e-mail e a senha da sua assinatura. As atualizações chegam sozinhas.</p>
       </div>
       <div>
-        <a class="btn pri dl" href="https://github.com/Joaoreiszx/auto-medicoes-atualizacoes/releases/latest">Baixar Medfolha</a>
+        <a class="btn pri dl" href="/baixar">Baixar Medfolha</a>
         <small id="dlv">Windows 10 ou 11 · versão mais recente</small>
       </div>
     </div>
@@ -646,8 +646,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
     .then(r => {
       const a = r && (r.assets || []).find(x => /\.exe$/i.test(x.name));
       if (!a) return;
-      document.querySelectorAll(".dl").forEach(el => el.href = a.browser_download_url);
-      $("dlv").textContent = `Windows 10 ou 11 · versão ${String(r.tag_name).replace(/^v/, "")} · ${Math.round(a.size / 1048576)} MB`;
+            $("dlv").textContent = `Windows 10 ou 11 · versão ${String(r.tag_name).replace(/^v/, "")} · ${Math.round(a.size / 1048576)} MB`;
     }).catch(() => {});
 
   /* assinar */
