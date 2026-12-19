@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Medfolha — Medições financeiras sem planilha</title>
-<meta name="claude:search" content="Site de vendas do Medfolha, um sistema de medições financeiras mensais para empresas de acabamento e serviços. Mostra benefícios, como funciona, três planos de assinatura mensal (Inicial, Pro e Empresarial), perguntas frequentes e contato. Visual escuro e futurista com roxo e verde, parecido com uma landing page de SaaS.">
+<meta name="claude:search" content="Site de vendas do Medfolha, que apresenta a empresa e compara a planilha com o sistema. Tem calculadora de plano por número de funcionários e garantia de teste grátis. É um sistema de medições financeiras mensais para empresas de acabamento e serviços. Mostra benefícios, como funciona, três planos de assinatura mensal (Inicial, Pro e Empresarial), perguntas frequentes e contato. Visual escuro e futurista com roxo e verde, parecido com uma landing page de SaaS.">
 <meta name="description" content="Medfolha calcula folha, provisões, impostos, retenções e lucro de cada medição mensal e gera o PDF pronto para o cliente.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A435F5'/%3E%3Cstop offset='1' stop-color='%237928CA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050505'/%3E%3Cpath d='M6 24V8h4.6l5.4 7.4L21.4 8H26v16h-4.4v-9.4L16 22.2l-5.6-7.6V24z' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,6 +192,53 @@ footer .links{display:flex;margin:0}
 .modal .box{max-width:460px;width:100%;padding:30px;background:#0d0d0d}
 .modal p{color:var(--mut);margin:12px 0 22px}
 
+
+/* dor x solução */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.vs .glass{padding:30px}
+.vs h3{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:20px}
+.vs ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.vs li{display:flex;gap:12px;color:var(--mut)}
+.vs li:before{flex:none;font-weight:700;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:2px}
+.bad li:before{content:"✕";color:var(--bad);background:rgba(255,87,87,.12)}
+.good{border-color:rgba(32,217,151,.35)!important;background:linear-gradient(160deg,rgba(32,217,151,.07),rgba(255,255,255,.02) 60%)!important}
+.good li:before{content:"✓";color:var(--ok);background:rgba(32,217,151,.12)}
+.good li b,.bad li b{color:var(--fg);font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%}
+@media(max-width:800px){.vs{grid-template-columns:minmax(0,1fr)}}
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vals .glass{padding:22px}
+.vals b{display:block;font:600 17px Sora,sans-serif;margin-bottom:6px}
+.vals span{color:var(--mut);font-size:15px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.vals{grid-template-columns:minmax(0,1fr)}}
+/* calculadora */
+.calc{margin-top:22px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.calc label{display:block;font-weight:600;margin-bottom:14px}
+.calc output{font:700 40px Sora,sans-serif;color:#d9b3ff}
+input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
+.res{padding:22px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.res .k{color:var(--sub);font-size:14px}
+.res .v{font:700 26px Sora,sans-serif;margin:2px 0 12px}
+.res .v.g{color:var(--ok)}
+.res .btn{width:100%;margin-top:6px}
+@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}}
+/* garantia */
+.guar{display:flex;gap:24px;align-items:center;padding:28px;margin-top:22px;border-color:rgba(32,217,151,.3)}
+.seal{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 13px/1.1 Sora,sans-serif;color:var(--ok);border:2px dashed rgba(32,217,151,.6);background:rgba(32,217,151,.08)}
+.seal b{display:block;font-size:28px}
+.guar p{color:var(--mut);margin-top:6px}
+@media(max-width:560px){.guar{flex-direction:column;align-items:flex-start}}
+/* cta final */
+.final{text-align:center;padding:110px 0;background:radial-gradient(700px 360px at 50% 100%,rgba(164,53,245,.25),transparent 70%)}
+.final .lead{margin:18px auto 30px}
+.final .cta{justify-content:center}
+/* barra fixa mobile */
+.mbar{display:none}
+@media(max-width:700px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px;align-items:center;padding:10px 10px 10px 16px;border-radius:16px;background:rgba(17,17,17,.92);backdrop-filter:blur(14px);border:1px solid rgba(164,53,245,.35);transform:translateY(140%);transition:transform .3s}.mbar.on{transform:none}.mbar span{flex:1;font-size:14px;color:var(--mut)}.mbar b{color:var(--fg)}.mbar .btn{min-height:44px;padding:0 16px}footer{padding-bottom:100px}}
+
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
@@ -202,8 +249,8 @@ footer .links{display:flex;margin:0}
 <nav>
   <div class="wrap">
     <a class="brand" href="#topo"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 20V4h4l5 7 5-7h4v16h-4v-9.6l-5 6.9-5-6.9V20H3Z"/></svg></span>Medfolha</a>
-    <div class="links"><a href="#beneficios">Benefícios</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></div>
-    <a class="btn pri" href="#planos">Assinar</a>
+    <div class="links"><a href="#problema">Por que</a><a href="#beneficios">Benefícios</a><a href="#como-funciona">Como funciona</a><a href="#sobre">Sobre</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></div>
+    <a class="btn pri" href="#planos">Teste grátis</a>
   </div>
 </nav>
 
@@ -271,6 +318,40 @@ footer .links{display:flex;margin:0}
   </div>
 </div>
 
+
+<section id="problema">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Chega de planilha</div>
+      <h2>Quanto você realmente lucrou na última medição?</h2>
+      <p class="lead">Se a resposta demorou, você não está sozinho. Na planilha, um 13º esquecido ou uma retenção mal lançada some no meio das fórmulas, e o prejuízo só aparece no fim do mês.</p>
+    </div>
+    <div class="vs">
+      <div class="glass bad reveal">
+        <h3><span class="dot" style="background:var(--bad)"></span>Com planilha</h3>
+        <ul>
+          <li><span><b>Horas toda virada de mês</b> copiando abas e conferindo fórmula por fórmula.</span></li>
+          <li><span><b>Provisões esquecidas.</b> 13º, férias e FGTS ficam de fora e o lucro parece maior do que é.</span></li>
+          <li><span><b>Retenção errada</b> na nota do cliente, e o dinheiro não fecha.</span></li>
+          <li><span><b>PDF montado à mão</b>, sem padrão, cada mês de um jeito.</span></li>
+          <li><span><b>Histórico espalhado</b> em arquivos "final_v3_agora_vai.xlsx".</span></li>
+        </ul>
+      </div>
+      <div class="glass good reveal">
+        <h3><span class="dot" style="background:var(--ok)"></span>Com Medfolha</h3>
+        <ul>
+          <li><span><b>Medição pronta em minutos</b>, guiada passo a passo.</span></li>
+          <li><span><b>Todos os encargos calculados</b> sozinhos, por funcionário.</span></li>
+          <li><span><b>Impostos e retenções certos</b>, com as regras da sua contabilidade.</span></li>
+          <li><span><b>PDF profissional</b> com sua logo, em um clique.</span></li>
+          <li><span><b>Tudo guardado</b> com histórico, revisões e relatórios do ano.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta reveal" style="margin-top:32px"><a class="btn pri" href="#planos">Quero sair da planilha</a></div>
+  </div>
+</section>
+
 <section id="beneficios">
   <div class="wrap">
     <div class="head reveal">
@@ -317,6 +398,24 @@ footer .links{display:flex;margin:0}
   </div>
 </section>
 
+
+<section id="sobre">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="kicker">Sobre o Medfolha</div>
+      <h2>Nascemos dentro de uma empresa de acabamento.</h2>
+      <p class="lead" style="margin-top:16px">O Medfolha começou como a ferramenta interna de quem vivia o problema: todo mês, fechar a medição da obra, pagar a equipe e descobrir, só no fim, quanto tinha sobrado. Transformamos esse processo em um sistema simples, para que outras empresas de acabamento e serviços tenham a mesma clareza.</p>
+      <p class="lead" style="margin-top:14px">Nossa missão é uma só: que você saiba o seu lucro antes de emitir a nota.</p>
+    </div>
+    <div class="vals">
+      <div class="glass reveal"><b>Feito para o seu setor</b><span>Medição, folha e retenções do jeito que a obra funciona.</span></div>
+      <div class="glass reveal"><b>Simples de usar</b><span>Sem curso, sem manual. Quem usa planilha usa o Medfolha.</span></div>
+      <div class="glass reveal"><b>Contas claras</b><span>Cada valor mostra de onde veio. Nada de caixa-preta.</span></div>
+      <div class="glass reveal"><b>Sempre evoluindo</b><span>Atualizações frequentes, direto no app.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="pricing" id="planos">
   <div class="wrap">
     <div class="head reveal" style="margin-inline:auto;text-align:center">
@@ -327,6 +426,27 @@ footer .links{display:flex;margin:0}
     <div class="plans" id="plans"></div>
     <p class="note">Pagamento seguro pelo Mercado Pago. Cancele quando quiser. Precisa trocar de plano? Mude a qualquer momento pelo próprio app.</p>
 
+
+    <div class="calc glass reveal">
+      <div>
+        <label for="emp">Quantos funcionários você tem?</label>
+        <output id="empv">10</output>
+        <input type="range" id="emp" min="1" max="60" value="10">
+        <p class="sample" style="text-align:left">Arraste para ver o plano ideal</p>
+      </div>
+      <div class="res">
+        <div class="k">Plano indicado</div><div class="v" id="rp">Inicial</div>
+        <div class="k">Custo por funcionário por mês</div><div class="v g" id="rc">R$ 15,00</div>
+        <a class="btn pri" id="rb" href="#planos" data-plan="inicial">Testar o Inicial 7 dias grátis</a>
+      </div>
+    </div>
+    <div class="guar glass reveal">
+      <div class="seal"><span><b>7</b>dias grátis</span></div>
+      <div>
+        <h3>Risco zero para você testar.</h3>
+        <p>Use o Medfolha por 7 dias com a sua equipe e as suas medições reais. Se não gostar, cancele antes do fim do teste e você não paga nada. Sem fidelidade, sem multa, sem letra miúda.</p>
+      </div>
+    </div>
     <div class="cmp glass reveal">
       <h3>Funcionários por plano</h3>
       <div id="cmp"></div>
@@ -341,6 +461,15 @@ footer .links{display:flex;margin:0}
       <h2>Perguntas frequentes</h2>
     </div>
     <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">Feche a próxima medição já sabendo o seu lucro.</h2>
+    <p class="lead reveal">Cada mês na planilha é mais um mês com risco de pagar imposto errado ou esquecer um encargo. Comece hoje e teste por 7 dias sem pagar nada.</p>
+    <div class="cta reveal"><a class="btn pri" href="#planos">Começar meu teste grátis</a><a class="btn ghost" href="#contato">Falar com a gente</a></div>
   </div>
 </section>
 
@@ -369,6 +498,8 @@ footer .links{display:flex;margin:0}
     <span>© <span id="yr">2026</span> Medfolha</span>
   </div>
 </footer>
+
+<div class="mbar" id="mbar"><span><b>7 dias grátis</b> a partir de R$ 149,99/mês</span><a class="btn pri" href="#planos">Testar</a></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box glass">
@@ -424,7 +555,7 @@ footer .links{display:flex;margin:0}
   const seatTxt = s => s === Infinity ? "Ilimitados" : `Até ${s}`;
   $("plans").innerHTML = CONFIG.plans.map(p => `
     <div class="plan glass reveal${p.hot ? " hot" : ""}">
-      ${p.hot ? '<span class="badge">Mais escolhido</span>' : ""}
+      ${p.hot ? '<span class="badge">Melhor custo-benefício</span>' : ""}
       <h3>${p.name}</h3>
       <p class="desc">${p.desc}</p>
       <div class="price">${p.price == null ? "<b>R$ —</b><span>/mês</span>" : `<b>${brl(p.price)}</b><span>/mês</span>`}</div>
@@ -452,6 +583,23 @@ footer .links{display:flex;margin:0}
     ["Meus dados ficam seguros?", "Os dados ficam em banco na nuvem com acesso restrito por login. Cada empresa vê apenas os próprios dados."]
   ];
   $("faqs").innerHTML = faqs.map(([q, a]) => `<details class="reveal"><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+
+  const emp = $("emp");
+  const upd = () => {
+    const n = +emp.value;
+    const p = CONFIG.plans.find(x => n <= x.seats);
+    $("empv").textContent = n;
+    $("rp").textContent = p.name;
+    $("rc").textContent = brl(p.price / n);
+    $("rb").dataset.plan = p.id;
+    $("rb").href = p.checkout || "#planos";
+    $("rb").textContent = `Testar o ${p.name} 7 dias grátis`;
+  };
+  emp.addEventListener("input", upd); upd();
+
+  const mbar = $("mbar"), hero = document.querySelector(".hero"), plans = $("planos");
+  addEventListener("scroll", () => { const hr = hero.getBoundingClientRect(), pr = plans.getBoundingClientRect(); mbar.classList.toggle("on", hr.bottom < 0 && !(pr.top < innerHeight && pr.bottom > 0)); }, { passive: true });
 
   /* assinar */
   const modal = $("modal");
