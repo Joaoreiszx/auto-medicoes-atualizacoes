@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medfolha — Medições financeiras sem planilha</title>
+<meta name="claude:search" content="Site de vendas do Medfolha, um sistema de medições financeiras mensais para empresas de acabamento e serviços. Mostra benefícios, como funciona, três planos de assinatura mensal (Inicial, Pro e Empresarial), perguntas frequentes e contato. Visual escuro e futurista com roxo e verde, parecido com uma landing page de SaaS.">
+<meta name="description" content="Medfolha calcula folha, provisões, impostos, retenções e lucro de cada medição mensal e gera o PDF pronto para o cliente.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A435F5'/%3E%3Cstop offset='1' stop-color='%237928CA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050505'/%3E%3Cpath d='M6 24V8h4.6l5.4 7.4L21.4 8H26v16h-4.4v-9.4L16 22.2l-5.6-7.6V24z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--g1:#171717;--g2:#111;--line:rgba(255,255,255,.08);--fg:#f5f5f5;--mut:#a1a1aa;--sub:#71717a;--p:#a435f5;--p2:#7928ca;--ok:#20d997;--bad:#ff5757;--warn:#f5b841}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}
+h2{font-size:clamp(30px,3.8vw,44px);font-weight:700}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(164,53,245,.35)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;font:600 15px Inter,sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+.btn.pri{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 0 0 1px rgba(164,53,245,.35),0 10px 40px -12px rgba(164,53,245,.6)}
+.btn.pri:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(164,53,245,.5),0 14px 50px -10px rgba(164,53,245,.75)}
+.btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--fg)}
+.btn.ghost:hover{background:rgba(255,255,255,.07)}
+.glass{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 20px 40px -24px rgba(0,0,0,.8);backdrop-filter:blur(18px)}
+.kicker{color:var(--p);font-weight:600;font-size:14px;margin-bottom:14px}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+section{padding:96px 0}
+.head{max-width:720px;margin-bottom:48px}
+.head .lead{margin-top:16px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:600 17px Sora,sans-serif}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 0 0 1px rgba(164,53,245,.35),0 8px 30px -10px rgba(164,53,245,.6)}
+.logo svg{width:19px;height:19px;fill:#fff}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--fg)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:820px){.links{display:none}nav .btn.pri{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden;background:radial-gradient(900px 520px at 80% -10%,rgba(164,53,245,.22),transparent 60%),radial-gradient(700px 420px at -10% 100%,rgba(121,40,202,.14),transparent 60%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at top,#000 20%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(164,53,245,.35);background:rgba(164,53,245,.1);font-size:13px;color:#d9b3ff;margin-bottom:22px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.hero .lead{margin:22px 0 32px;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:var(--sub)}
+.trust span:before{content:"✓";color:var(--ok);margin-right:7px;font-weight:700}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* app mock */
+.mock{padding:14px;border-radius:22px;position:relative}
+.mock:after{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,rgba(164,53,245,.7),transparent 40%,transparent 70%,rgba(32,217,151,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.bar{display:flex;gap:6px;padding:2px 4px 12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2a2a2a}
+.screen{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;background:#080808;border:1px solid var(--line);border-radius:14px;padding:14px}
+.side{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.side b{display:flex;align-items:center;gap:8px;font:600 13px Sora,sans-serif;color:var(--fg);margin-bottom:12px}
+.side b .logo{width:24px;height:24px;border-radius:7px}.side b .logo svg{width:13px;height:13px}
+.side span{padding:7px 10px;border-radius:9px}
+.side span.on{background:rgba(164,53,245,.14);color:var(--fg);box-shadow:inset 3px 0 0 var(--p)}
+.dash h4{margin:0 0 2px;font:600 17px Sora,sans-serif}
+.dash small{color:var(--sub);font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(255,255,255,.02)}
+.kpi em{display:block;font-style:normal;font-size:10.5px;color:var(--sub)}
+.kpi strong{display:block;font:600 15px Sora,sans-serif;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi.lucro{border-color:rgba(164,53,245,.4);background:linear-gradient(160deg,rgba(32,217,151,.07),transparent)}
+.kpi.lucro strong{color:var(--ok)}
+.chart{border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px;background:rgba(255,255,255,.02)}
+.chart svg{display:block;width:100%;height:auto}
+.rows{margin-top:8px;font-size:11px}
+.rows div{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr)) auto;gap:8px;align-items:center;padding:7px 4px;border-top:1px solid rgba(255,255,255,.05)}
+.rows .r{color:var(--bad)}.rows .g{color:var(--ok)}
+.tag{font-size:9.5px;padding:2px 7px;border-radius:99px;border:1px solid rgba(32,217,151,.4);color:var(--ok);background:rgba(32,217,151,.08)}
+.tag.w{border-color:rgba(245,184,65,.4);color:var(--warn);background:rgba(245,184,65,.08)}
+.sample{font-size:12px;color:var(--sub);margin-top:10px;text-align:right}
+@media(max-width:560px){.screen{grid-template-columns:minmax(0,1fr)}.side{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto}.rows div>:nth-child(2){display:none}}
+
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--g2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:30px}
+.strip b{display:block;font:600 22px Sora,sans-serif}
+.strip span{color:var(--mut);font-size:14px}
+@media(max-width:760px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat{padding:26px;transition:border-color .25s,transform .25s}
+.feat:hover{border-color:rgba(164,53,245,.4);transform:translateY(-2px)}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(164,53,245,.12);border:1px solid rgba(164,53,245,.25);margin-bottom:18px}
+.ico svg{width:20px;height:20px;stroke:#c98bff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat p{color:var(--mut);margin-top:8px;font-size:15px}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feats{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.how{background:linear-gradient(180deg,transparent,rgba(164,53,245,.05) 50%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.step{padding:26px;position:relative}
+.n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 15px Sora,sans-serif;background:#0b0b0b;border:1px solid rgba(164,53,245,.5);color:#d9b3ff;box-shadow:0 0 20px -4px rgba(164,53,245,.6);margin-bottom:18px}
+.step p{color:var(--mut);font-size:15px;margin-top:8px}
+.step:last-child .n{border-color:rgba(32,217,151,.6);color:var(--ok);box-shadow:0 0 20px -4px rgba(32,217,151,.6)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* calc split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.flow{padding:26px}
+.flow .line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:15px;font-variant-numeric:tabular-nums}
+.flow .line span{color:var(--mut)}
+.flow .line b{font-weight:600;white-space:nowrap}
+.flow .neg b{color:var(--bad)}
+.flow .tot{border:0;padding-top:16px;font-size:17px}
+.flow .tot b{color:var(--ok);font:700 22px Sora,sans-serif}
+.meter{height:10px;border-radius:99px;background:#1f1f1f;overflow:hidden;display:flex;margin-top:14px}
+.meter i{display:block;height:100%}
+.list{display:grid;gap:14px;margin-top:26px;padding:0;list-style:none}
+.list li{display:flex;gap:12px;color:var(--mut)}
+.list li:before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:rgba(32,217,151,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2320D997' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.list b{color:var(--fg);font-weight:600}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* pricing */
+.pricing{position:relative;background:radial-gradient(800px 400px at 50% 0,rgba(164,53,245,.14),transparent 70%)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{padding:30px;display:flex;flex-direction:column;position:relative}
+.plan.hot{border-color:rgba(164,53,245,.55);background:linear-gradient(180deg,rgba(164,53,245,.1),rgba(255,255,255,.02) 50%);box-shadow:0 0 0 1px rgba(164,53,245,.25),0 30px 80px -30px rgba(164,53,245,.55)}
+.badge{position:absolute;top:-13px;left:30px;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+.plan .desc{color:var(--mut);font-size:15px;margin-top:8px;min-height:48px}
+.price{display:flex;align-items:baseline;gap:6px;margin:22px 0 4px}
+.price b{font:700 42px Sora,sans-serif;letter-spacing:-.03em}
+.price span{color:var(--sub);font-size:15px}
+.trial{font-size:13px;color:var(--ok)}
+.tbd{display:inline-block;font-size:12px;color:var(--warn);border:1px dashed rgba(245,184,65,.5);border-radius:8px;padding:2px 8px;margin-bottom:6px}
+.seats{display:flex;align-items:center;gap:10px;margin:18px 0 6px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:15px}
+.seats strong{font:600 20px Sora,sans-serif;color:#d9b3ff}
+.plan.hot .seats strong{color:var(--ok)}
+.plan ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:11px;font-size:15px;color:var(--mut)}
+.plan li{display:flex;gap:10px}
+.plan li:before{content:"✓";color:var(--ok);font-weight:700}
+.plan .btn{margin-top:auto;width:100%}
+.note{color:var(--sub);font-size:14px;text-align:center;margin-top:26px}
+@media(max-width:960px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}}
+
+/* compare bars */
+.cmp{margin-top:56px;padding:26px}
+.cmp h3{margin-bottom:18px}
+.cmp .row{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:14px;align-items:center;padding:8px 0;font-size:15px}
+.cmp .track{height:12px;border-radius:99px;background:#1a1a1a;overflow:hidden}
+.cmp .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p2),var(--p))}
+.cmp .fill.inf{background:linear-gradient(90deg,var(--p),var(--ok))}
+.cmp .row b{text-align:right;font-weight:600}
+@media(max-width:560px){.cmp .row{grid-template-columns:80px minmax(0,1fr) 84px;font-size:14px}}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);transition:border-color .2s}
+details[open]{border-color:rgba(164,53,245,.35)}
+summary{cursor:pointer;list-style:none;padding:20px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--p);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--mut)}
+
+/* contact */
+.contact{padding:44px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center;background:linear-gradient(135deg,rgba(164,53,245,.16),rgba(121,40,202,.05) 60%,rgba(32,217,151,.06));border-color:rgba(164,53,245,.3)}
+.contact .lead{margin-top:14px}
+.mail{display:flex;flex-direction:column;gap:12px}
+.mail .addr{font:600 18px Sora,sans-serif;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);word-break:break-all}
+.mail .cta .btn{flex:1}
+@media(max-width:800px){.contact{grid-template-columns:minmax(0,1fr);padding:28px}}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--sub);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer .links{display:flex;margin:0}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.7);backdrop-filter:blur(8px)}
+.modal.on{display:grid}
+.modal .box{max-width:460px;width:100%;padding:30px;background:#0d0d0d}
+.modal p{color:var(--mut);margin:12px 0 22px}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#topo"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 20V4h4l5 7 5-7h4v16h-4v-9.6l-5 6.9-5-6.9V20H3Z"/></svg></span>Medfolha</a>
+    <div class="links"><a href="#beneficios">Benefícios</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></div>
+    <a class="btn pri" href="#planos">Assinar</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <div class="pill"><i></i>Para empresas de acabamento e serviços</div>
+      <h1>A medição do mês fechada em minutos, com o lucro real na tela.</h1>
+      <p class="lead">O Medfolha calcula folha, provisões, impostos e retenções de cada medição, mostra quanto sobra de lucro e gera o PDF pronto para enviar ao cliente. Sem planilha, sem fórmula quebrada.</p>
+      <div class="cta">
+        <a class="btn pri" href="#planos">Testar 7 dias grátis</a>
+        <a class="btn ghost" href="#como-funciona">Como funciona</a>
+      </div>
+      <div class="trust"><span>7 dias grátis</span><span>Cálculo automático</span><span>PDF profissional</span><span>Web e Windows</span></div>
+    </div>
+
+    <div class="mock glass" aria-label="Tela do painel do Medfolha">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="screen">
+        <div class="side">
+          <b><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 20V4h4l5 7 5-7h4v16h-4v-9.6l-5 6.9-5-6.9V20H3Z"/></svg></span>Medfolha</b>
+          <span class="on">Dashboard</span><span>Nova medição</span><span>Histórico</span><span>Funcionários</span><span>Impostos e regras</span><span>Relatórios</span>
+        </div>
+        <div class="dash">
+          <h4>Dashboard</h4>
+          <small>Situação financeira · Dezembro de 2026</small>
+          <div class="kpis">
+            <div class="kpi"><em>Faturamento</em><strong>R$ 50.000,00</strong></div>
+            <div class="kpi"><em>Folha</em><strong>R$ 6.728,00</strong></div>
+            <div class="kpi"><em>Impostos</em><strong>R$ 3.650,00</strong></div>
+            <div class="kpi"><em>Provisões</em><strong>R$ 1.074,87</strong></div>
+            <div class="kpi"><em>Retenções</em><strong>R$ 7.760,00</strong></div>
+            <div class="kpi lucro"><em>Lucro líquido</em><strong>R$ 38.167,13</strong></div>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="fp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A435F5" stop-opacity=".35"/><stop offset="1" stop-color="#A435F5" stop-opacity="0"/></linearGradient>
+                <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20D997" stop-opacity=".25"/><stop offset="1" stop-color="#20D997" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path d="M0 70 C60 62 100 58 150 48 S250 40 300 28 S370 18 400 14 V130 H0Z" fill="url(#fp)"/>
+              <path d="M0 70 C60 62 100 58 150 48 S250 40 300 28 S370 18 400 14" fill="none" stroke="#A435F5" stroke-width="2.2"/>
+              <path d="M0 96 C60 90 100 86 150 78 S250 70 300 60 S370 52 400 46 V130 H0Z" fill="url(#fg)"/>
+              <path d="M0 96 C60 90 100 86 150 78 S250 70 300 60 S370 52 400 46" fill="none" stroke="#20D997" stroke-width="2.2"/>
+              <path d="M0 116 C100 115 200 114 400 112" fill="none" stroke="#FF5757" stroke-width="1.6" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="rows">
+            <div><span>Medição 07 · Residencial Alfa</span><span>R$ 50.000</span><span class="g">R$ 38.167</span><span class="tag">Finalizada</span></div>
+            <div><span>Medição 06 · Residencial Alfa</span><span>R$ 41.200</span><span class="g">R$ 29.895</span><span class="tag w">Rascunho</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="sample">Tela ilustrativa com valores de exemplo</p>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>Folha + encargos</b><span>salários, 13º, férias e FGTS</span></div>
+    <div><b>Impostos</b><span>alíquotas da sua contabilidade</span></div>
+    <div><b>Retenções</b><span>INSS, ISS e outras do contrato</span></div>
+    <div><b>Lucro e margem</b><span>por medição e no ano</span></div>
+  </div>
+</div>
+
+<section id="beneficios">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Benefícios</div>
+      <h2>Tudo o que a medição mensal pede, num lugar só.</h2>
+      <p class="lead">Feito para quem fatura por medição de obra e precisa saber, antes de mandar a nota, quanto vai custar a equipe e quanto fica no caixa.</p>
+    </div>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Como funciona</div>
+      <h2>Quatro passos, do lançamento ao PDF.</h2>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="kicker">Cálculo transparente</div>
+      <h2>Você vê de onde sai cada centavo do lucro.</h2>
+      <p class="lead" style="margin-top:16px">Cada medição mostra o faturamento, os custos e o que sobra, com as regras que você mesmo cadastrou. Mudou a alíquota? Atualize uma vez e o sistema recalcula.</p>
+      <ul class="list">
+        <li><span><b>Regras suas, não nossas.</b> Percentuais de impostos, provisões e retenções configuráveis.</span></li>
+        <li><span><b>Histórico com revisões.</b> Cada medição guarda versão, status e data.</span></li>
+        <li><span><b>Relatórios do ano.</b> Margem acumulada e evolução mês a mês.</span></li>
+      </ul>
+    </div>
+    <div class="flow glass reveal" aria-label="Exemplo de cálculo de uma medição">
+      <div class="line"><span>Faturamento da medição</span><b>R$ 50.000,00</b></div>
+      <div class="line neg"><span>Folha de pagamento</span><b>− R$ 6.728,00</b></div>
+      <div class="line neg"><span>Provisões (13º, férias, FGTS)</span><b>− R$ 1.074,87</b></div>
+      <div class="line neg"><span>Impostos</span><b>− R$ 3.650,00</b></div>
+      <div class="line neg"><span>Despesas adicionais</span><b>− R$ 380,00</b></div>
+      <div class="line tot"><span>Lucro líquido · margem 76,3%</span><b>R$ 38.167,13</b></div>
+      <div class="meter" aria-hidden="true"><i style="width:13.5%;background:#A435F5"></i><i style="width:2.1%;background:#7928CA"></i><i style="width:7.3%;background:#c98bff"></i><i style="width:.8%;background:#FF5757"></i><i style="width:76.3%;background:#20D997"></i></div>
+      <p class="sample" style="text-align:left">Valores de exemplo</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="planos">
+  <div class="wrap">
+    <div class="head reveal" style="margin-inline:auto;text-align:center">
+      <div class="kicker">Planos</div>
+      <h2>Escolha pelo tamanho da sua equipe.</h2>
+      <p class="lead" style="margin-inline:auto">7 dias grátis para testar. Depois, assinatura mensal sem fidelidade. Todos os planos têm o sistema completo; a diferença é quantos funcionários você pode cadastrar.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="note">Pagamento seguro pelo Mercado Pago. Cancele quando quiser. Precisa trocar de plano? Mude a qualquer momento pelo próprio app.</p>
+
+    <div class="cmp glass reveal">
+      <h3>Funcionários por plano</h3>
+      <div id="cmp"></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker">Dúvidas</div>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:24px">
+  <div class="wrap">
+    <div class="contact glass reveal">
+      <div>
+        <h2>Fale com a gente.</h2>
+        <p class="lead">Quer uma demonstração, tem uma equipe grande ou uma dúvida sobre impostos e retenções? Mande um e-mail e respondemos em até um dia útil.</p>
+      </div>
+      <div class="mail">
+        <div class="addr" id="addr">contato@medfolha.com.br</div>
+        <div class="cta">
+          <a class="btn pri" id="mailto" href="mailto:contato@medfolha.com.br">Enviar e-mail</a>
+          <button class="btn ghost" id="copy" type="button">Copiar endereço</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#topo"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 20V4h4l5 7 5-7h4v16h-4v-9.6l-5 6.9-5-6.9V20H3Z"/></svg></span>Medfolha</a>
+    <div class="links"><a href="#beneficios">Benefícios</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></div>
+    <span>© <span id="yr">2026</span> Medfolha</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box glass">
+    <h3 id="mt">Checkout em breve</h3>
+    <p id="mp">O pagamento online deste plano está sendo finalizado. Enquanto isso, fale com a gente pelo e-mail contato@medfolha.com.br e ativamos sua assinatura.</p>
+    <div class="cta"><a class="btn pri" href="#contato" id="mgo">Ir para contato</a><button class="btn ghost" id="mclose" type="button">Fechar</button></div>
+  </div>
+</div>
+
+<script>
+{
+  /* ===== CONFIGURAÇÃO =====
+     PREÇOS: troque null pelo valor mensal (ex.: 97). Enquanto for null, aparece "A definir".
+     CHECKOUT: cole o link de assinatura do Mercado Pago de cada plano.
+     Enquanto estiver vazio, o botão abre um aviso e leva para o contato. */
+  const CONFIG = {
+    email: "contato@medfolha.com.br",
+    plans: [
+      { id: "inicial", name: "Inicial", price: 149.99, checkout: "", seats: 12,
+        desc: "Para equipes pequenas que querem sair da planilha.",
+        items: ["Até 12 funcionários", "Medições ilimitadas", "PDF da medição com sua logo", "Dashboard e histórico", "Suporte por e-mail"] },
+      { id: "pro", name: "Pro", price: 259.99, checkout: "", seats: 30, hot: true,
+        desc: "Para empresas com várias obras rodando ao mesmo tempo.",
+        items: ["Até 30 funcionários", "Tudo do Inicial", "Relatórios anuais e margem acumulada", "Regras de impostos e retenções avançadas", "Suporte prioritário"] },
+      { id: "empresarial", name: "Empresarial", price: 459.99, checkout: "", seats: Infinity,
+        desc: "Para operações grandes, sem limite de equipe.",
+        items: ["Funcionários ilimitados", "Tudo do Pro", "Backup e exportação de dados", "Ajuda na configuração inicial", "Atendimento dedicado"] }
+    ]
+  };
+
+  const $ = id => document.getElementById(id);
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
+  const icon = d => `<div class="ico"><svg viewBox="0 0 24 24">${d}</svg></div>`;
+
+  const feats = [
+    ["<path d='M4 4h16v16H4z'/><path d='M8 9h8M8 13h5M8 17h3'/>", "Medição em etapas", "Um assistente guia o lançamento: dados da obra, funcionários, impostos e retenções. Nada fica esquecido."],
+    ["<circle cx='9' cy='8' r='3.5'/><path d='M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5'/><path d='M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.6 3 5.2'/>", "Folha com encargos", "Salário, dias trabalhados, 13º, férias, FGTS e encargos calculados por funcionário, automaticamente."],
+    ["<path d='M19 5 5 19'/><circle cx='7' cy='7' r='2.5'/><circle cx='17' cy='17' r='2.5'/>", "Impostos e retenções", "Cadastre as alíquotas da sua contabilidade uma vez. O sistema aplica em todas as medições."],
+    ["<path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/>", "Lucro e margem reais", "Veja o lucro líquido e a margem de cada medição e compare com o mês anterior."],
+    ["<path d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z'/><path d='M14 3v6h6M9 15h6M9 18h4'/>", "PDF profissional", "Gere a medição em PDF com sua logo, CNPJ e observações, pronta para mandar ao cliente."],
+    ["<rect x='3' y='4' width='18' height='12' rx='2'/><path d='M8 20h8M12 16v4'/>", "Web e Windows", "Use no navegador ou instale o app no PC. Seus dados ficam na nuvem, com acesso protegido."]
+  ];
+  $("feats").innerHTML = feats.map(([d, t, p]) => `<div class="feat glass reveal">${icon(d)}<h3>${t}</h3><p>${p}</p></div>`).join("");
+
+  const steps = [
+    ["Cadastre a equipe", "Funcionários com salário, função e regras de cada um."],
+    ["Configure as regras", "Impostos, provisões e retenções que valem para sua empresa."],
+    ["Lance a medição", "Informe o faturamento do mês e os dias de cada funcionário."],
+    ["Receba o resultado", "Lucro, margem e o PDF da medição, prontos na hora."]
+  ];
+  $("steps").innerHTML = steps.map(([t, p], i) => `<div class="step glass reveal"><div class="n">${i + 1}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
+
+  const seatTxt = s => s === Infinity ? "Ilimitados" : `Até ${s}`;
+  $("plans").innerHTML = CONFIG.plans.map(p => `
+    <div class="plan glass reveal${p.hot ? " hot" : ""}">
+      ${p.hot ? '<span class="badge">Mais escolhido</span>' : ""}
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="price">${p.price == null ? "<b>R$ —</b><span>/mês</span>" : `<b>${brl(p.price)}</b><span>/mês</span>`}</div>
+      <span class="trial">7 dias grátis, depois cobrança mensal</span>
+      ${p.price == null ? '<span class="tbd">Preço a definir</span>' : ""}
+      <div class="seats"><strong>${seatTxt(p.seats)}</strong> funcionários</div>
+      <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
+      <a class="btn ${p.hot ? "pri" : "ghost"}" href="${p.checkout || "#contato"}" data-plan="${p.id}">Começar teste grátis</a>
+    </div>`).join("");
+
+  const max = 30;
+  $("cmp").innerHTML = CONFIG.plans.map(p => {
+    const w = p.seats === Infinity ? 100 : Math.round(p.seats / max * 80);
+    return `<div class="row"><span>${p.name}</span><div class="track"><div class="fill${p.seats === Infinity ? " inf" : ""}" style="width:${w}%"></div></div><b>${seatTxt(p.seats)}</b></div>`;
+  }).join("");
+
+  const faqs = [
+    ["O que conta como funcionário no limite do plano?", "Cada pessoa ativa cadastrada na sua equipe. Funcionários inativos ou desligados não contam. Se a equipe crescer, é só mudar de plano."],
+    ["Posso trocar de plano depois?", "Sim. Você sobe ou desce de plano quando quiser, e a cobrança se ajusta no próximo ciclo."],
+    ["Como funciona o teste grátis?", "Você usa o plano escolhido por 7 dias sem pagar nada. Se cancelar antes do fim do teste, não é cobrado. Depois disso, a mensalidade é cobrada pelo Mercado Pago."],
+    ["Quais formas de pagamento são aceitas?", "A assinatura é cobrada pelo Mercado Pago, com cartão de crédito, de forma recorrente todo mês."],
+    ["Tem fidelidade ou multa para cancelar?", "Não. A assinatura é mensal e você pode cancelar a qualquer momento."],
+    ["O Medfolha substitui meu contador?", "Não. Ele usa as alíquotas e regras que a sua contabilidade passa e faz as contas de cada medição por você, com tudo documentado."],
+    ["Funciona no computador e no navegador?", "Sim. Há a versão web e o app para Windows, os dois usando a mesma conta e os mesmos dados."],
+    ["Meus dados ficam seguros?", "Os dados ficam em banco na nuvem com acesso restrito por login. Cada empresa vê apenas os próprios dados."]
+  ];
+  $("faqs").innerHTML = faqs.map(([q, a]) => `<details class="reveal"><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+  /* assinar */
+  const modal = $("modal");
+  const closeM = () => modal.classList.remove("on");
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-plan]");
+    if (!b) return;
+    const p = CONFIG.plans.find(x => x.id === b.dataset.plan);
+    if (p.checkout) return;
+    e.preventDefault();
+    $("mt").textContent = `Plano ${p.name}: checkout em breve`;
+    $("mp").textContent = `O pagamento online está sendo finalizado. Enquanto isso, escreva para ${CONFIG.email} dizendo que quer o plano ${p.name} e ativamos sua assinatura.`;
+    modal.classList.add("on");
+    $("mclose").focus();
+  });
+  $("mclose").addEventListener("click", closeM);
+  $("mgo").addEventListener("click", closeM);
+  modal.addEventListener("click", e => { if (e.target === modal) closeM(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
+
+  $("copy").addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText(CONFIG.email); e.target.textContent = "Copiado!"; }
+    catch { e.target.textContent = "Selecione e copie acima"; }
+    setTimeout(() => e.target.textContent = "Copiar endereço", 2000);
+  });
+  $("yr").textContent = new Date().getFullYear();
+
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
