@@ -454,7 +454,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
       <div class="seal"><span><b>7</b>dias grátis</span></div>
       <div>
         <h3>Risco zero para você testar.</h3>
-        <p>Use o Medfolha por 7 dias com a sua equipe e as suas medições reais. Se não gostar, cancele antes do fim do teste e você não paga nada. Sem fidelidade, sem multa, sem letra miúda.</p>
+        <p>Use o Medfolha por 7 dias com a sua equipe e as suas medições reais. Não pedimos cartão para começar: se não gostar, é só não continuar e você não paga nada. Sem fidelidade, sem multa, sem letra miúda.</p>
       </div>
     </div>
     <div class="cmp glass reveal">
@@ -540,10 +540,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
 {
   /* ===== CONFIGURAÇÃO =====
      PREÇOS: troque null pelo valor mensal (ex.: 97). Enquanto for null, aparece "A definir".
-     CHECKOUT: cole o link de assinatura do Mercado Pago de cada plano.
+     CHECKOUT: link próprio de um plano (opcional; se vazio, usa appUrl/cadastro?plano=id).
      Enquanto estiver vazio, o botão abre um aviso e leva para o contato. */
   const CONFIG = {
     email: "medfolha.app@gmail.com",
+    /* Endereço do app web (ex.: "https://app-medfolha.vercel.app"). Com ele preenchido,
+       os botões de assinar levam a APP_URL/cadastro?plano=... e aparece "Entrar" (APP_URL/login). */
+    appUrl: "",
     plans: [
       { id: "inicial", name: "Inicial", price: 149.99, checkout: "", seats: 12,
         desc: "Para equipes pequenas que querem sair da planilha.",
@@ -579,6 +582,14 @@ input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
   ];
   $("steps").innerHTML = steps.map(([t, p], i) => `<div class="step glass reveal"><div class="n">${i + 1}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
 
+  if (CONFIG.appUrl) {
+    const base = CONFIG.appUrl.replace(/\/$/, "");
+    CONFIG.plans.forEach(p => p.checkout = p.checkout || `${base}/cadastro?plano=${p.id}`);
+    const nav = document.querySelector("nav .wrap"), go = nav.querySelector(".btn.pri");
+    const a = document.createElement("a");
+    a.className = "btn ghost"; a.href = `${base}/login`; a.textContent = "Entrar";
+    nav.insertBefore(a, go);
+  }
   const seatTxt = s => s === Infinity ? "Ilimitados" : `Até ${s}`;
   $("plans").innerHTML = CONFIG.plans.map(p => `
     <div class="plan glass reveal${p.hot ? " hot" : ""}">
@@ -602,8 +613,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--p);cursor:pointer}
   const faqs = [
     ["O que conta como funcionário no limite do plano?", "Cada pessoa ativa cadastrada na sua equipe. Funcionários inativos ou desligados não contam. Se a equipe crescer, é só mudar de plano."],
     ["Posso trocar de plano depois?", "Sim. Você sobe ou desce de plano quando quiser, e a cobrança se ajusta no próximo ciclo."],
-    ["Como funciona o teste grátis?", "Você usa o plano escolhido por 7 dias sem pagar nada. Se cancelar antes do fim do teste, não é cobrado. Depois disso, a mensalidade é cobrada pelo Mercado Pago."],
-    ["Quais formas de pagamento são aceitas?", "A assinatura é cobrada pelo Mercado Pago, com cartão de crédito, de forma recorrente todo mês."],
+    ["Como funciona o teste grátis?", "Você cria seu login com e-mail e senha e usa o plano escolhido por 7 dias sem pagar nada e sem cadastrar cartão. Se gostar, cadastre o cartão no app e a mensalidade passa a ser cobrada pelo Mercado Pago."],
+    ["Quais formas de pagamento são aceitas?", "Você cria sua conta e já começa os 7 dias grátis, sem cartão. Para continuar depois do teste, cadastre o cartão de crédito dentro do app, na tela Assinatura. A cobrança mensal é feita pelo Mercado Pago."],
     ["Tem fidelidade ou multa para cancelar?", "Não. A assinatura é mensal e você pode cancelar a qualquer momento."],
     ["O Medfolha substitui meu contador?", "Não. Ele usa as alíquotas e regras que a sua contabilidade passa e faz as contas de cada medição por você, com tudo documentado."],
     ["Funciona no computador e no navegador?", "Sim. Há a versão web e o app para Windows, os dois usando a mesma conta e os mesmos dados."],
